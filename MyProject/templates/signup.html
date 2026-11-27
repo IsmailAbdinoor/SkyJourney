@@ -1,0 +1,124 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign Up | SkyJourney{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="login-page signup-page">
+
+    <!-- Animated sky background -->
+    <div class="flight-sky" aria-hidden="true">
+
+        <div class="flight-sun"></div>
+
+        <div class="flight-cloud cloud-a"></div>
+        <div class="flight-cloud cloud-b"></div>
+        <div class="flight-cloud cloud-c"></div>
+
+        <div class="flight-plane">
+            <span>✈</span>
+        </div>
+
+    </div>
+
+    <!-- Signup card -->
+    <div class="login-card signup-card">
+
+        <div class="flight-brand">
+            <span class="flight-brand-icon">✈</span>
+            <span>SKYJOURNEY</span>
+        </div>
+
+        <div class="login-heading">
+            <h1>Start Your Journey.</h1>
+            <p>Create your account and explore new horizons.</p>
+        </div>
+
+        <form action="{{ url_for('auth.signup') }}" method="POST">
+
+            <div class="login-field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    minlength="3"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="confirm_password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Create Account
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        <div class="flight-divider">
+            <span>ALREADY ON BOARD?</span>
+        </div>
+
+        <a href="{{ url_for('auth.login') }}"
+           class="flight-signup">
+            Sign In Instead
+        </a>
+
+        <a href="{{ url_for('views.home') }}"
+           class="login-back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <div class="flight-caption" aria-hidden="true">
+        <span>EXPLORE MORE</span>
+        <span>✦</span>
+        <span>FLY FURTHER</span>
+    </div>
+
+</section>
+
+{% endblock %}

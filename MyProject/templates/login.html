@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | SkyJourney{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="flight-sky" aria-hidden="true">
+        <div class="flight-sun"></div>
+
+        <div class="flight-cloud cloud-a"></div>
+        <div class="flight-cloud cloud-b"></div>
+        <div class="flight-cloud cloud-c"></div>
+
+        <div class="flight-plane">
+            <span>✈</span>
+        </div>
+    </div>
+
+    <div class="login-card">
+
+        <div class="flight-brand">
+            <span class="flight-brand-icon">✈</span>
+            <span>SKYJOURNEY</span>
+        </div>
+
+        <div class="login-heading">
+            <h1>Welcome Back.</h1>
+            <p>Your next adventure is just one login away.</p>
+        </div>
+
+        <form action="{{ url_for('auth.login') }}" method="POST">
+
+            <div class="login-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Sign In
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        <div class="flight-divider">
+            <span>NEW TO SKYJOURNEY?</span>
+        </div>
+
+        <a href="{{ url_for('auth.signup') }}"
+           class="flight-signup">
+            Create an Account
+        </a>
+
+        <a href="{{ url_for('views.home') }}"
+           class="login-back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <div class="flight-caption" aria-hidden="true">
+        <span>DISCOVER MORE</span>
+        <span>✦</span>
+        <span>FLY FURTHER</span>
+    </div>
+
+</section>
+
+{% endblock %}

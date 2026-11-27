@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | SkyJourney{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <!-- Animated background -->
+    <div class="sky" aria-hidden="true">
+        <div class="sun"></div>
+
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+
+        <div class="airplane">✈</div>
+    </div>
+
+    <!-- Main content -->
+    <div class="hero-content">
+
+        <span class="hero-label">YOUR JOURNEY STARTS HERE</span>
+
+        <h1>Welcome to <span>SkyJourney</span></h1>
+
+        <p>
+            Explore new horizons, discover possibilities,
+            and begin your next adventure.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.login') }}"
+               class="hero-btn primary-btn">
+                Login
+            </a>
+
+            <a href="{{ url_for('auth.signup') }}"
+               class="hero-btn secondary-btn">
+                Sign Up
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

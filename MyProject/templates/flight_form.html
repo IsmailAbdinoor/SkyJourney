@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ "Edit Flight" if flight is defined else "Add Flight" }} | SkyJourney
+{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="logbook-page">
+
+    <header class="logbook-header">
+        <a href="{{ url_for('views.mainPage') }}" class="logbook-logo">
+            ✈ SKYJOURNEY
+        </a>
+
+        <nav>
+            <a href="{{ url_for('views.mainPage') }}">My Logbook</a>
+
+            <form action="{{ url_for('auth.logout') }}" method="POST">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="logbook-container">
+
+        <a href="{{ url_for('views.mainPage') }}" class="back-link">
+            ← Back to My Logbook
+        </a>
+
+        <div class="form-intro">
+            <span class="eyebrow">PERSONAL AVIATION DIARY</span>
+
+            <h1>
+                {{ "Edit Flight" if flight is defined else "Add New Flight" }}
+            </h1>
+
+            <p>
+                {{ "Update the details of your journey." if flight is defined
+                   else "Record the details of your journey." }}
+            </p>
+        </div>
+
+        <form class="flight-form"
+              action="{{ url_for('views.editFlight', flight_id=flight.id) if flight is defined else url_for('views.addFlight') }}"
+              method="POST">
+
+            <section class="form-section">
+                <h2>Flight Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="Flight_Number">Flight Number</label>
+                        <input type="text"
+                               id="Flight_Number"
+                               name="flight_number"
+                               placeholder="e.g. SQ321"
+                               maxlength="255"
+                               value="{{ flight.Flight_Number if flight is defined else '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Craft_Name">Aircraft Name</label>
+                        <input type="text"
+                               id="Craft_Name"
+                               name="craft_name"
+                               placeholder="e.g. Airbus A350-900"
+                               maxlength="255"
+                               value="{{ flight.Craft_Name if flight is defined else '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Departure_time">Departure Date & Time</label>
+                        <input type="date"
+                               id="Departure_time"
+                               name="departure"
+                               value="{{ flight.Departure_time[:10] if flight is defined else '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Arrival_time">Arrival Date & Time</label>
+                        <input type="date"
+                               id="Arrival_time"
+                               name="arrival_time"
+                               value="{{ flight.Arrival_time[:10] if flight is defined else '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-field full-width">
+                        <label for="notes">Flight Notes (Optional)</label>
+                        <textarea id="notes"
+                                  name="notes"
+                                  maxlength="150"
+                                  placeholder="Write about your flight experience...">{{ flight.notes if flight is defined and flight.notes else '' }}</textarea>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <a href="{{ url_for('views.mainPage') }}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="logbook-btn">
+                    {{ "Save Changes" if flight is defined else "Save Flight" }}
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script>
+    const departure = document.getElementById("Departure_time");
+    const arrival = document.getElementById("Arrival_time");
+
+    function updateDates() {
+        arrival.min = departure.value;
+        departure.max = arrival.value;
+    }
+
+    departure.addEventListener("change", updateDates);
+    arrival.addEventListener("change", updateDates);
+
+    updateDates();
+</script>
+
+{% endblock %}

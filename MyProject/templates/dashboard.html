@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Logbook | SkyJourney{% endblock %}
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="logbook-page">
+
+    <header class="logbook-header">
+        <a href="#" class="logbook-logo">✈ SKYJOURNEY</a>
+
+        <nav>
+            <a href="#" class="active">My Logbook</a>
+
+            <form action="{{ url_for('auth.logout') }}" method="POST">
+                    <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="logbook-container">
+
+        <div class="logbook-intro">
+            <div>
+                <span class="eyebrow">PERSONAL AVIATION DIARY</span>
+                <h1>My Flight Logbook</h1>
+                <p>Every flight has a story worth remembering.</p>
+            </div>
+
+            <a href="{{ url_for('views.addFlight') }}" class="logbook-btn">
+                + Add Flight
+            </a>
+        </div>
+
+        <div class="logbook-stats">
+            <div class="stat-card">
+                <span>Total Flights</span>
+                <strong>{{ flights|length }}</strong>
+            </div>
+        </div>
+
+        <section class="logbook-panel">
+            <div class="panel-heading">
+                <h2>Flight History</h2>
+                <p>A collection of your journeys.</p>
+            </div>
+
+            
+<div class="flight-list">
+
+    {% for flight in flights %}
+
+    <article class="flight-entry">
+
+        <div class="flight-entry-icon">✈</div>
+
+        <div class="flight-entry-info">
+
+            <h3>{{ flight.Flight_Number }}</h3>
+
+            <p>{{ flight.Craft_Name }}</p>
+
+            <span>
+                Departure: {{ flight.Departure_time }}
+                | Arrival: {{ flight.Arrival_time }}
+            </span>
+
+            <details>
+                <summary>View Notes</summary>
+                <p>{{ flight.notes or "No notes added." }}</p>
+            </details>
+
+        </div>
+
+        <div class="flight-actions">
+
+            <a href="{{ url_for('views.editFlight', flight_id=flight.id) }}">
+                Edit
+            </a>
+
+            <form action="{{ url_for('views.deleteFlight', flight_id=flight.id) }}"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this flight?');">
+
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <article class="flight-entry">
+        <div class="flight-entry-info">
+            <h3>No flights recorded yet</h3>
+            <p>Click "+ Add Flight" to record your first journey.</p>
+        </div>
+    </article>
+
+    {% endfor %}
+
+</div>
+
+        </section>
+
+    </main>
+</div>
+{% endblock %}

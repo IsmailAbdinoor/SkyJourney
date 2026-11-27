@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Website{% endblock %}</title>
+    
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% block header %}
+    <header class="navbar">
+        <a href="{{ url_for('views.home') }}" class="logo">
+            SkyJourney
+        </a>
+            
+        <nav>
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.signup') }}">Sign Up</a>
+        </nav>
+    </header>
+        
+
+    {% endblock %}
+    
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash-alert flash-{{ category }}">
+                    <input type="checkbox" id="flash-{{ loop.index }}" class="flash-toggle">
+
+                    <span>{{ message }}</span>
+
+                    <label for="flash-{{ loop.index }}" class="flash-close">
+                        &times;
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyWebsite. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

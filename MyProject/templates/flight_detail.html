@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Flight Details | SkyJourney{% endblock %}
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="logbook-page">
+
+    <header class="logbook-header">
+        <a href="#" class="logbook-logo">✈ SKYJOURNEY</a>
+        <nav>
+            <a href="#">My Logbook</a>
+            <a href="#">Logout</a>
+        </nav>
+    </header>
+
+    <main class="logbook-container">
+
+        <a href="#" class="back-link">← Back to Logbook</a>
+
+        <article class="detail-card">
+
+            <div class="detail-top">
+                <span class="eyebrow">FLIGHT JOURNAL ENTRY</span>
+                <h1>Singapore Airlines · SQ321</h1>
+                <p>Airbus A350-900 · 12 June 2025</p>
+            </div>
+
+            <div class="route-display">
+                <div>
+                    <strong>LHR</strong>
+                    <span>Departure</span>
+                </div>
+
+                <div class="route-line">
+                    <span>✈</span>
+                </div>
+
+                <div>
+                    <strong>SIN</strong>
+                    <span>Arrival</span>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2>Transit Stops</h2>
+                <p>Direct flight — No transits</p>
+            </div>
+
+            <div class="detail-section">
+                <h2>My Flight Experience</h2>
+
+                <p>
+                    My first time flying on the Airbus A350-900!
+                    The cabin was surprisingly quiet, and the
+                    flight was very comfortable.
+                </p>
+
+                <p>
+                    The window view during landing was incredible.
+                    Definitely an aircraft I'd love to fly again.
+                </p>
+            </div>
+
+            <div class="detail-section">
+                <h2>Flight Photograph</h2>
+
+                <div class="photo-placeholder">
+                    ✈ No photograph uploaded
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a href="#" class="logbook-btn">Edit Entry</a>
+
+                <form action="#" method="POST">
+                    <button type="submit" class="delete-btn">
+                        Delete Entry
+                    </button>
+                </form>
+            </div>
+
+        </article>
+
+    </main>
+</div>
+{% endblock %}
